@@ -32,4 +32,16 @@ g++ main.cpp -o LandRegistryManagement.exe
 ```
 
 ## Phase One notes
-This version uses fixed-size arrays and keeps records in memory. Data is lost when the program closes. The login is for demonstration only. This is not a real land registry system and does not verify legal ownership.
+
+This is the initial version of the Land Registry Management System, developed using C++.
+
+The system uses fixed-size arrays to store land and ownership records temporarily in memory. Therefore, records are lost when the program is closed.
+
+The login functionality is included for demonstration purposes and is not connected to a secure authentication database.
+
+**Limitations:**
+- Data is not permanently stored in a database.
+- The system does not perform real legal ownership verification.
+- The system is a prototype developed for academic purposes.
+
+These limitations may be addressed in future development phases through database integration, improved security and additional system functionality.
