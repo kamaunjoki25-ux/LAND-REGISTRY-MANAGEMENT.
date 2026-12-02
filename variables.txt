@@ -1,0 +1,132 @@
+LAND REGISTRY MANAGEMENT - PHASE ONE
+VARIABLE NAMING AND DATA TYPES
+
+Naming convention:
+- Use meaningful names that describe the information stored.
+- Use camelCase for variable names: parcelNumber, ownerPhone.
+- Use PascalCase for structure/type names: Parcel, Dispute.
+- Constants use uppercase words separated by underscores: MAX_PARCELS.
+- Prefixes are not required in this C++ console project.
+- Avoid spaces and special characters in variable names.
+
+1. LOGIN VARIABLES
+------------------
+username : string
+// A username can contain letters, numbers, or symbols. It is text, not a quantity.
+
+password : string
+// Passwords are text and may contain letters, numbers, and symbols. They must not be stored as a numeric type.
+// In a real system, passwords must be securely hashed; this demo uses a fixed example password only.
+
+DEMO_USERNAME : string (constant)
+// Stores the demo login name as text.
+
+DEMO_PASSWORD : string (constant)
+// Stores the demo password as text for demonstration only.
+
+2. PARCEL RECORD VARIABLES
+--------------------------
+parcelNumber : string
+// Parcel identifiers may contain letters, slashes, hyphens, or leading zeros.
+// It is an identifier, so arithmetic is not performed on it.
+
+location : string
+// A land location is descriptive text, such as a county, area, or address.
+
+ownerName : string
+// A person's name is text and may include spaces.
+
+ownerPhone : string
+// Phone numbers are identifiers, not values for arithmetic. They can start with zero or +254 and may contain spaces.
+
+areaInAcres : double
+// Land area may contain decimal fractions, such as 1.25 acres. double supports decimal values.
+
+registered : bool
+// Indicates whether the parcel record is registered. It has only true or false values.
+
+parcels : Parcel[MAX_PARCELS]
+// A fixed-size array stores multiple parcel records. Each item contains the fields defined in the Parcel structure.
+
+parcelCount : int
+// Counts how many parcel records have been entered. A whole-number count is appropriate.
+
+MAX_PARCELS : int (constant)
+// Sets the maximum number of parcels the fixed-size array can hold. It is a whole number.
+
+3. OWNERSHIP TRANSFER VARIABLES
+-------------------------------
+index : int
+// Stores the array position of the parcel found. Array positions are whole numbers.
+
+new owner name (stored in ownerName) : string
+// The new owner's name is text and may contain spaces.
+
+new owner phone (stored in ownerPhone) : string
+// The new owner's phone number is kept as text to preserve leading zeros and country codes.
+
+4. TITLE SEARCH VARIABLES
+-------------------------
+parcelNumber : string
+// The parcel number is entered as an identifier; it may include letters or punctuation.
+
+index : int
+// Stores the position of the matching parcel in the array.
+
+5. LAND DISPUTE VARIABLES
+-------------------------
+disputeId : string
+// Dispute IDs may include letters, digits, or formatting characters and are identifiers.
+
+complainantName : string
+// A complainant's full name is text.
+
+description : string
+// A dispute description is free-form text and can contain many words.
+
+status : string
+// Status is stored as text in Phase One (for example, Pending). A later version could use an enum.
+
+disputes : Dispute[MAX_DISPUTES]
+// A fixed-size array stores multiple dispute records.
+
+disputeCount : int
+// Counts the number of dispute records entered; counts are whole numbers.
+
+MAX_DISPUTES : int (constant)
+// Sets the maximum number of disputes the fixed-size array can hold.
+
+6. MENU AND GENERAL VARIABLES
+-----------------------------
+choice : int
+// The menu selection is a whole number (0, 1, 2, and so on).
+
+i : int
+// Loop counter used to move through array positions. A whole number is suitable.
+
+cin input stream
+// Used to read keyboard input; it is a standard C++ input stream, not a user-defined data variable.
+
+7. STRUCTURE FIELD GROUPS
+-------------------------
+Parcel:
+- parcelNumber : string
+- location : string
+- ownerName : string
+- ownerPhone : string
+- areaInAcres : double
+- registered : bool
+
+Dispute:
+- disputeId : string
+- parcelNumber : string
+- complainantName : string
+- description : string
+- status : string
+
+IMPORTANT PHASE ONE LIMITATIONS
+------------------------------
+- Records are kept in memory and disappear when the program closes.
+- Login credentials are demonstration-only and are not secure.
+- No real title verification, legal transfer, or dispute resolution is performed.
+- A later phase should use a database, proper authentication, audit history, and access permissions.
